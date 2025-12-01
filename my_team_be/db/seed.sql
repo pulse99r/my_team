@@ -40,18 +40,62 @@ VALUES
 -- Each user has 5 posts
 -- ========================================
 
+-- ========================================
+-- Sample Posts for mt_posts
+-- ========================================
+
 DO $$
 DECLARE
-    u INT;
-    p INT;
+    u INT;          -- user loop
+    p INT;          -- post loop
+    r1 INT;         -- first response post_id
+    r2 INT;         -- second response post_id
+    max_post_id INT;
 BEGIN
+    -- Step 1: Create 5 posts per user
     FOR u IN 1..30 LOOP
         FOR p IN 1..5 LOOP
-            INSERT INTO mt_posts_001 (created_by, heading, content)
-            VALUES (u, 'Post ' || p || ' by User ' || u, 'This is the content of post ' || p || ' by user ' || u);
+            INSERT INTO mt_posts (created_by, heading, content)
+            VALUES (
+                u,
+                'Post ' || p || ' by User ' || u,
+                'This is the content of post ' || p || ' by user ' || u
+            );
         END LOOP;
     END LOOP;
+
+    -- Step 2: Each user creates 2 responses to random posts (not own posts)
+    SELECT MAX(id) INTO max_post_id FROM mt_posts;
+
+    FOR u IN 1..30 LOOP
+        -- Pick first random post to respond to
+        LOOP
+            r1 := (FLOOR(RANDOM() * max_post_id) + 1)::INT;
+            EXIT WHEN (SELECT created_by FROM mt_posts WHERE id = r1) != u;
+        END LOOP;
+        INSERT INTO mt_posts (created_by, heading, content, response_to_mssg)
+        VALUES (
+            u,
+            'Response 1 by User ' || u,
+            'This is a response by user ' || u,
+            r1
+        );
+
+        -- Pick second random post to respond to (different post)
+        LOOP
+            r2 := (FLOOR(RANDOM() * max_post_id) + 1)::INT;
+            EXIT WHEN (SELECT created_by FROM mt_posts WHERE id = r2) != u AND r2 != r1;
+        END LOOP;
+        INSERT INTO mt_posts (created_by, heading, content, response_to_mssg)
+        VALUES (
+            u,
+            'Response 2 by User ' || u,
+            'This is another response by user ' || u,
+            r2
+        );
+    END LOOP;
 END $$;
+
 
 -- ========================================
 -- Sample Responses
