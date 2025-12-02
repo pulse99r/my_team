@@ -1,7 +1,7 @@
 // Users
 const express = require('express');
 const usersController = express.Router();
-// const db = require('../db/dbConfig');
+const db = require('../db/dbConfig');
 /*
 // Import the bcryptjs library
 const bcrypt = require('bcryptjs');
@@ -39,7 +39,8 @@ const {
   getAllUsers,
   getOneUser,
   updateUser,
-  createUser
+  createUser,
+  deleteUser
 } = require('../queries/users.js')
 
 usersController.get('/', async (req, res) =>{
@@ -63,7 +64,7 @@ usersController.get('/:id', async (req, res) =>{
 
 // SELECT * FROM mt_users WHERE id = 1 AND is_active = 1
 
-usersController.post('/users', async (req, res) =>{
+usersController.post('/', async (req, res) =>{
   const user = request.body
   try {
     const newUser = await createUser(user)

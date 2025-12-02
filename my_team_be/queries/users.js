@@ -3,20 +3,23 @@ const db = require('../db/dbConfig')
 const getAllUsers = async () => {
   // selects all users
   try {
-    const users = await db.any('SELECT i* FROM mt_users WHERE is_active = 1 ORDER BY id;')
+    const users = await db.any('SELECT * FROM mt_users WHERE is_active = true ORDER BY id')
     return users
   } catch (error) {
-    return 'no users found'
+    return 'no my_team users found'
   }
 };
 
 const getOneUser = async (id) => {
   // Selects a sungle user
+  console.log('user id: ',id)
   try {
-    const user = await db.any('SELECT * FROM mt_users WHERE id=$1 AND is_active = 1', [id])
+    const user = await db.one('SELECT * FROM mt_users WHERE id=$1',[id])
+    
     return user
+
   } catch (error) {
-    return 'no user found'
+    return 'valid it but no user found'
   }
 };
 
