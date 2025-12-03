@@ -1,0 +1,15 @@
+
+.menu{
+    display: flex;
+    flex-direction: row;
+    list-style: none;
+}
+.menu-item{
+    margin: 0 5px;
+    padding: 0 15px;
+}
+.menu-item:hover{
+   background-color: black;
+   color: white;
+   border-radius: 5px;
+}

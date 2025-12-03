@@ -1,0 +1,19 @@
+header{
+    background-color: aquamarine;
+    border: 3px solid rgb(89, 133, 198);
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+.logo{
+    
+    font-size: 50px;
+    font-style: italic;
+    height: 80px;
+}
+.banner{
+    align-content: center;
+    font-size: 80px;
+    height: 125px;
+    justify-content: center;
+}
